@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ijevan Resort — Hospitality OS для отеля, коттеджей и ресторана</title>
+  <meta name="description" content="Ijevan Resort — единая система управления отелем, коттеджами и рестораном: сайт с бронями, касса и POS, KDS, QR-меню, склад с техкартами, отчёты, онлайн-оплата и Android-приложение для официантов. Установка на Ubuntu за несколько минут.">
+  <meta property="og:title" content="Ijevan Resort — Hospitality OS">
+  <meta property="og:description" content="Отель, коттеджи, ресторан, POS, склад, брони и Android-приложение в одной системе. Скачайте и установите на свой Ubuntu.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/hero-resort.webp">
+  <meta name="theme-color" content="#0c1a13">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c1a13'/%3E%3Cpath d='M16 46V18h7v28h-7zm12 0V18h7l11 17V18h7v28h-7L35 29v17h-7z' fill='%23f2ecdf'/%3E%3Ccircle cx='48' cy='16' r='5' fill='%23d08a4e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="Ijevan Resort — на главную">
+      <span class="brand-mark">IR</span>
+      <span class="brand-text"><b>Ijevan Resort</b><small>Hospitality OS</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+      <a href="#features">Возможности</a>
+      <a href="#screens">Интерфейсы</a>
+      <a href="#photo">Фото</a>
+      <a href="#android">Android</a>
+      <a href="#download">Скачать</a>
+      <a href="#install">Установка</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="#download">Скачать</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-contours" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow reveal"><i></i> Hospitality OS · Отель · Коттеджи · Ресторан</span>
+          <h1 class="reveal" style="--d:.06s">Один отель.<br>Один ресторан.<br><em>Одна система.</em></h1>
+          <p class="lead reveal" style="--d:.12s">Публичный сайт с бронями, касса и POS, кухня (KDS), QR-меню, склад с техкартами, отчёты и Android-приложение для официантов — в одном продукте, который ставится на ваш Ubuntu за несколько минут.</p>
+          <div class="hero-actions reveal" style="--d:.18s">
+            <a class="btn btn-primary btn-lg" href="#download">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Скачать для Ubuntu
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#android">Android для официантов</a>
+          </div>
+          <ul class="hero-facts reveal" style="--d:.24s">
+            <li><b>3</b><span>рабочих пространства: сайт, отель, ресторан</span></li>
+            <li><b>140+</b><span>проверок API, денег, безопасности и UI</span></li>
+            <li><b>0 ₽</b><span>подписок и обязательных облаков — данные на вашем сервере</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal" style="--d:.2s">
+          <figure class="hero-photo">
+            <img src="images/hero-resort.webp" alt="Территория Ijevan Resort в лесу" width="1800" height="1012" fetchpriority="high">
+          </figure>
+          <figure class="hero-shot">
+            <img src="images/admin-dashboard.webp" alt="Дашборд админ-панели Ijevan Resort" width="1400" height="875">
+            <figcaption>Дашборд: выручка, загрузка, заезды и склад</figcaption>
+          </figure>
+          <div class="float-card float-a">
+            <span class="fc-ico">📈</span>
+            <div><small>Выручка сегодня</small><b>128 400 ֏</b></div>
+          </div>
+          <div class="float-card float-b">
+            <span class="fc-ico">🍳</span>
+            <div><small>Касса ↔ склад</small><b>Списание по техкарте</b></div>
+          </div>
+          <div class="hero-stamp" aria-hidden="true"><span>ПОРТАТИВНО · БЕЗ ПОДПИСКИ · ВАШ ДОМЕН</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Бронирования</span><i>✦</i><span>POS-касса</span><i>✦</i><span>KDS для кухни</span><i>✦</i><span>QR-меню</span><i>✦</i><span>Склад и сроки годности</span><i>✦</i><span>Техкарты блюд</span><i>✦</i><span>Шахматка номеров</span><i>✦</i><span>Отчёты и прибыль</span><i>✦</i><span>Stripe, Idram, Telcell, ArCa, Ameria, FastShift, ACBA</span><i>✦</i><span>Telegram-уведомления</span><i>✦</i>
+        <span>Бронирования</span><i>✦</i><span>POS-касса</span><i>✦</i><span>KDS для кухни</span><i>✦</i><span>QR-меню</span><i>✦</i><span>Склад и сроки годности</span><i>✦</i><span>Техкарты блюд</span><i>✦</i><span>Шахматка номеров</span><i>✦</i><span>Отчёты и прибыль</span><i>✦</i><span>Stripe, Idram, Telcell, ArCa, Ameria, FastShift, ACBA</span><i>✦</i><span>Telegram-уведомления</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="kicker">01 — Возможности</span>
+          <h2>Всё, что нужно <em>для смены</em>, и ни одной лишней кнопки</h2>
+          <p>Система собрана вокруг реальной работы ресепшена, кассы, официантов и кухни. Деньги считаются честно: неоплаченная бронь или заказ — не выручка.</p>
+        </div>
+
+        <div class="bento">
+          <article class="bento-card span-2 tall reveal">
+            <div class="bc-top"><span class="bc-num">A</span><span class="tag">Сайт и брони</span></div>
+            <h3>Публичный сайт отеля, который продаёт</h3>
+            <p>Номера и коттеджи с фото, цены, доступность по датам, доп. услуги, отзывы, промокоды, онлайн-оплата и заявки, которые сразу попадают на ресепшен. Публичный сайт всегда считает в драмах.</p>
+            <div class="bc-media"><img src="images/site-public.webp" alt="Публичный сайт Ijevan Resort" loading="lazy"></div>
+          </article>
+
+          <article class="bento-card reveal" style="--d:.06s">
+            <div class="bc-top"><span class="bc-num">B</span><span class="tag">Отель</span></div>
+            <h3>Два рабочих пространства</h3>
+            <p>Отдельные страницы «Отель» и «Ресторан»: у каждого свои KPI, быстрые переходы, склад и настройки. Не нужно искать нужный раздел среди десятков пунктов.</p>
+            <ul class="mini-list">
+              <li>Номерной фонд и коттеджи</li>
+              <li>Шахматка и календарь загрузки</li>
+              <li>Заезд, выезд и уборка</li>
+            </ul>
+          </article>
+
+          <article class="bento-card accent reveal" style="--d:.1s">
+            <div class="bc-top"><span class="bc-num">C</span><span class="tag">Ресторан</span></div>
+            <h3>Касса, POS и кухня</h3>
+            <p>Заказ в один клик, столы, официанты, KDS для кухни и бара, QR-меню для гостей, печать чека и Z-отчёт. Работает на планшете и телефоне.</p>
+            <div class="bc-pills"><span>POS</span><span>KDS</span><span>QR-меню</span><span>Столы</span></div>
+          </article>
+
+          <article class="bento-card span-2 reveal" style="--d:.14s">
+            <div class="bc-top"><span class="bc-num">D</span><span class="tag">Склад ↔ касса</span></div>
+            <div class="split">
+              <div>
+                <h3>Склад, который знает, что продано</h3>
+                <p>Для ресторана и отеля — отдельно. Приход товара, поставщики, счета, сроки годности, списание и инвентаризация. В техкарте блюда указываете ингредиенты — и при оплате заказа склад списывается автоматически, с привязкой к номеру заказа.</p>
+                <ul class="check-list">
+                  <li>Остатки, «продано» и себестоимость</li>
+                  <li>Предупреждения о минимуме и сроках</li>
+                  <li>Отель: расходники списываются при заселении</li>
+                </ul>
+              </div>
+              <div class="bc-media sm"><img src="images/admin-warehouse.webp" alt="Склад Ijevan Resort" loading="lazy"></div>
+            </div>
+          </article>
+
+          <article class="bento-card reveal" style="--d:.18s">
+            <div class="bc-top"><span class="bc-num">E</span><span class="tag">Финансы</span></div>
+            <h3>Отчёты, смена и прибыль</h3>
+            <p>Выручка по дням, способам оплаты, категориям и номерам. Себестоимость списаний и прибыль с рентабельностью. Z-отчёт, табель сотрудников и журнал действий.</p>
+          </article>
+
+          <article class="bento-card reveal" style="--d:.22s">
+            <div class="bc-top"><span class="bc-num">F</span><span class="tag">Платежи</span></div>
+            <h3>Армения и не только</h3>
+            <p>POS-терминалы, Stripe Checkout и армянские провайдеры: Idram, Telcell, ArCa, Ameriabank, FastShift, ACBA. Оплата засчитывается только после подтверждённого вебхука.</p>
+          </article>
+
+          <article class="bento-card reveal" style="--d:.26s">
+            <div class="bc-top"><span class="bc-num">G</span><span class="tag">Команда</span></div>
+            <h3>Роли и автоматический табель</h3>
+            <p>Администратор, менеджер, кассир и официант. Вход официанта или кассира автоматически открывает смену, выход — закрывает. Руководитель видит отработанные часы.</p>
+          </article>
+
+          <article class="bento-card span-2 dark reveal" style="--d:.3s">
+            <div class="bc-top"><span class="bc-num">H</span><span class="tag">White-label</span></div>
+            <h3>Ваш бренд, ваш домен, ваш сервер</h3>
+            <p>Название, подзаголовок, логотип и публичный домен меняются в настройках — сайт, админка и QR-меню обновляются автоматически. Данные хранятся в SQLite на вашем Ubuntu, без обязательных облачных подписок.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENSHOTS / TABS -->
+    <section class="section section-dark" id="screens">
+      <div class="wrap">
+        <div class="sec-head light reveal">
+          <span class="kicker">02 — Интерфейсы</span>
+          <h2>Посмотрите, <em>как это выглядит</em></h2>
+          <p>Переключайте вкладки: публичный сайт, админка, касса, склад, отчёты и мобильные экраны.</p>
+        </div>
+
+        <div class="showcase reveal">
+          <div class="show-tabs" role="tablist" aria-label="Экраны системы">
+            <button class="show-tab active" type="button" role="tab" aria-selected="true" data-shot="images/site-public.webp" data-title="Публичный сайт отеля" data-desc="Номера, коттеджи, услуги, отзывы и бронирование с оплатой онлайн.">Сайт гостя</button>
+            <button class="show-tab" type="button" role="tab" aria-selected="false" data-shot="images/admin-dashboard.webp" data-title="Дашборд руководителя" data-desc="Выручка, загрузка, заезды и выезды, ADR/RevPAR и состояние склада на одном экране.">Дашборд</button>
+            <button class="show-tab" type="button" role="tab" aria-selected="false" data-shot="images/admin-pos.webp" data-title="Касса и POS" data-desc="Заказ, столы, скидки, способ оплаты и чек — всё в одном рабочем окне.">POS</button>
+            <button class="show-tab" type="button" role="tab" aria-selected="false" data-shot="images/admin-warehouse.webp" data-title="Склад ресторана и отеля" data-desc="Остатки, сроки годности, продано, себестоимость и история движений.">Склад</button>
+            <button class="show-tab" type="button" role="tab" aria-selected="false" data-shot="images/admin-reports.webp" data-title="Отчёты и прибыль" data-desc="Динамика по дням, способы оплаты, категории, номера и рентабельность.">Отчёты</button>
+            <button class="show-tab" type="button" role="tab" aria-selected="false" data-shot="images/admin-calendar.webp" data-title="Шахматка номеров" data-desc="Загрузка по датам, пересечения броней и быстрые действия ресепшена.">Шахматка</button>
+            <button class="show-tab" type="button" role="tab" aria-selected="false" data-shot="images/admin-payments.webp" data-title="Платежи и терминалы" data-desc="POS-терминалы и онлайн-эквайринг: Stripe и армянские провайдеры.">Платежи</button>
+          </div>
+          <div class="show-stage">
+            <figure class="show-frame">
+              <img id="shotImage" src="images/site-public.webp" alt="Публичный сайт отеля" width="1400" height="875">
+            </figure>
+            <div class="show-meta">
+              <div>
+                <span class="show-count" id="shotCount">01 / 07</span>
+                <h3 id="shotTitle">Публичный сайт отеля</h3>
+                <p id="shotDesc">Номера, коттеджи, услуги, отзывы и бронирование с оплатой онлайн.</p>
+              </div>
+              <div class="show-arrows">
+                <button type="button" id="shotPrev" aria-label="Предыдущий экран">←</button>
+                <button type="button" id="shotNext" aria-label="Следующий экран">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mobile-strip reveal">
+          <figure><img src="images/mobile-pos.webp" alt="POS на телефоне" loading="lazy"><figcaption>POS на телефоне</figcaption></figure>
+          <figure><img src="images/mobile-reports.webp" alt="Отчёты на телефоне" loading="lazy"><figcaption>Отчёты и графики</figcaption></figure>
+          <div class="mobile-strip-copy">
+            <span class="kicker">Mobile-first</span>
+            <h3>Админка удобна на телефоне</h3>
+            <p>Боковое меню, компактные таблицы, графики и карточки без горизонтальной прокрутки. Официант принимает заказ со своего телефона, а руководитель смотрит выручку на ходу.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTO -->
+    <section class="section" id="photo">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="kicker">03 — Фото</span>
+          <h2>Атмосфера места <em>в деталях</em></h2>
+          <p>Номера, коттеджи, зал ресторана и кухня — контент, который уже ждёт гостей на публичном сайте и в QR-меню.</p>
+        </div>
+        <div class="photo-grid">
+          <figure class="ph wide reveal"><img src="images/hero-resort.webp" alt="Территория и природа Ijevan Resort" loading="lazy"><figcaption>Территория и вид на горы</figcaption></figure>
+          <figure class="ph reveal" style="--d:.06s"><img src="images/room-deluxe.webp" alt="Номер Deluxe" loading="lazy"><figcaption>Номер Deluxe</figcaption></figure>
+          <figure class="ph reveal" style="--d:.1s"><img src="images/cottage-forest.webp" alt="Коттедж в лесу" loading="lazy"><figcaption>Коттедж в лесу</figcaption></figure>
+          <figure class="ph reveal"><img src="images/restaurant-hall.webp" alt="Зал ресторана" loading="lazy"><figcaption>Зал ресторана</figcaption></figure>
+          <figure class="ph reveal" style="--d:.06s"><img src="images/dish-steak.webp" alt="Стейк из меню ресторана" loading="lazy"><figcaption>Кухня и техкарты</figcaption></figure>
+          <figure class="ph reveal" style="--d:.1s"><img src="images/room-suite.webp" alt="Номер Suite" loading="lazy"><figcaption>Номер Suite</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANDROID -->
+    <section class="section section-android" id="android">
+      <div class="wrap android-grid">
+        <div class="android-copy reveal">
+          <span class="kicker">04 — Android</span>
+          <h2>Приложение <em>для официантов</em> и кассы</h2>
+          <p>Готовое приложение для Android 7.0+. Открывает вашу админку/POS как нативное, запоминает адрес сервера, работает по Wi‑Fi в зале и поддерживает офлайн-подсказку при потере связи.</p>
+          <ul class="check-list">
+            <li>Вход как официант или кассир — смена начинается автоматически</li>
+            <li>Долгое нажатие на экран — смена адреса сервера</li>
+            <li>POS, KDS, столы и заказ в одном приложении</li>
+            <li>Вес приложения — меньше 50 КБ</li>
+          </ul>
+          <div class="android-actions">
+            <a class="btn btn-primary btn-lg" href="downloads/IjevanWaiter.apk" download>Скачать APK · 49 КБ</a>
+            <a class="btn btn-ghost btn-lg" href="#install-android">Как подключить</a>
+          </div>
+          <p class="note">APK подписан debug-ключом для внутреннего использования и установки вне Google Play. Для публикации в магазине пересоберите с release-ключом.</p>
+        </div>
+        <div class="android-phones reveal" style="--d:.1s">
+          <figure><img src="images/waiter-01_login.webp" alt="Экран входа приложения официанта" loading="lazy"><figcaption>Вход</figcaption></figure>
+          <figure class="lift"><img src="images/waiter-02_pos.webp" alt="POS в приложении официанта" loading="lazy"><figcaption>POS</figcaption></figure>
+          <figure><img src="images/waiter-03_kds.webp" alt="KDS в приложении официанта" loading="lazy"><figcaption>Кухня</figcaption></figure>
+          <figure class="lift"><img src="images/waiter-04_tables.webp" alt="Столы в приложении официанта" loading="lazy"><figcaption>Столы</figcaption></figure>
+          <figure><img src="images/waiter-05_order_cart.webp" alt="Корзина заказа" loading="lazy"><figcaption>Заказ</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="section section-download" id="download">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="kicker">05 — Скачать</span>
+          <h2>Готовые версии <em>1.0.2</em></h2>
+          <p>Выберите свой формат. Все файлы лежат в этом репозитории и скачиваются напрямую.</p>
+        </div>
+        <div class="dl-grid">
+          <article class="dl-card featured reveal">
+            <span class="dl-badge">Рекомендуем</span>
+            <div class="dl-ico">🐧</div>
+            <h3>Ubuntu · портативно</h3>
+            <p>Архив с сервером, сайтом и скриптами запуска. Без sudo, данные лежат внутри папки — программу можно переносить целиком.</p>
+            <div class="dl-meta"><span>.tar.gz</span><span>6.8 МБ</span><span>Python 3.8+</span></div>
+            <a class="btn btn-primary" href="downloads/ijevan-resort-1.0.2-ubuntu.tar.gz" download>Скачать архив</a>
+          </article>
+          <article class="dl-card reveal" style="--d:.06s">
+            <div class="dl-ico">📦</div>
+            <h3>Ubuntu · .deb пакет</h3>
+            <p>Системная установка через <code>apt</code>, служба systemd и автозапуск при включении компьютера.</p>
+            <div class="dl-meta"><span>.deb</span><span>6.8 МБ</span><span>sudo</span></div>
+            <a class="btn btn-dark" href="downloads/ijevan-resort_1.0.2_all.deb" download>Скачать .deb</a>
+          </article>
+          <article class="dl-card reveal" style="--d:.12s">
+            <div class="dl-ico">📱</div>
+            <h3>Android · официант</h3>
+            <p>Готовое приложение для телефона или планшета. Подключается к вашей админке по Wi‑Fi.</p>
+            <div class="dl-meta"><span>.apk</span><span>49 КБ</span><span>Android 7.0+</span></div>
+            <a class="btn btn-dark" href="downloads/IjevanWaiter.apk" download>Скачать APK</a>
+          </article>
+        </div>
+        <p class="dl-note reveal">Демо-вход после установки: <code>admin / admin123</code>, <code>manager / manager123</code>, <code>cashier / cashier123</code>, <code>waiter / waiter123</code>. Смените пароли сразу после первого входа!</p>
+      </div>
+    </section>
+
+    <!-- INSTALL -->
+    <section class="section section-dark" id="install">
+      <div class="wrap">
+        <div class="sec-head light reveal">
+          <span class="kicker">06 — Установка</span>
+          <h2>От скачивания <em>до первого гостя</em> — 5 минут</h2>
+          <p>Нужен Ubuntu 22.04/24.04 (или другой Linux с Python 3.8+), свободные порты 8080, 8081 и 8090. Интернет для работы не требуется.</p>
+        </div>
+
+        <div class="install-grid">
+          <article class="cmd-card reveal">
+            <div class="cmd-head"><span class="cmd-num">1</span><h3>Ubuntu · портативная установка</h3></div>
+            <p>Скачайте архив, распакуйте и запустите. Ярлык появится в меню приложений.</p>
+            <div class="code-block">
+              <button class="copy-btn" type="button" data-copy>Копировать</button>
+              <pre><code>mkdir -p ~/IjevanResort
+tar xzf ~/Downloads/ijevan-resort-1.0.2-ubuntu.tar.gz -C ~/IjevanResort
+bash ~/IjevanResort/install.sh
+bash ~/IjevanResort/start.sh</code></pre>
+            </div>
+            <p class="cmd-note">Сайт: <code>http://127.0.0.1:8080/</code> · Админка: <code>http://127.0.0.1:8081/</code></p>
+          </article>
+
+          <article class="cmd-card reveal" style="--d:.06s">
+            <div class="cmd-head"><span class="cmd-num">2</span><h3>Ubuntu · системный .deb</h3></div>
+            <p>Служба <code>ijevan-resort</code> запустится автоматически и будет стартовать при загрузке.</p>
+            <div class="code-block">
+              <button class="copy-btn" type="button" data-copy>Копировать</button>
+              <pre><code>sudo apt install ~/Downloads/ijevan-resort_1.0.2_all.deb
+sudo systemctl status ijevan-resort</code></pre>
+            </div>
+            <p class="cmd-note">Данные: <code>/var/lib/ijevan-resort/</code> · Код: <code>/opt/ijevan-resort/</code></p>
+          </article>
+
+          <article class="cmd-card reveal" id="install-android">
+            <div class="cmd-head"><span class="cmd-num">3</span><h3>Android · подключение к серверу</h3></div>
+            <p>Скопируйте APK на телефон, разрешите установку из неизвестных источников и запустите приложение.</p>
+            <div class="code-block">
+              <button class="copy-btn" type="button" data-copy>Копировать</button>
+              <pre><code># на Ubuntu узнайте IP компьютера:
+hostname -I
+
+# пример адреса для приложения:
+http://192.168.1.50:8081/admin</code></pre>
+            </div>
+            <p class="cmd-note">В приложении: долгое нажатие на экран → введите адрес сервера → «Сохранить». Телефон и ПК должны быть в одной Wi‑Fi сети.</p>
+          </article>
+
+          <article class="cmd-card reveal" style="--d:.06s">
+            <div class="cmd-head"><span class="cmd-num">4</span><h3>Управление и перенос</h3></div>
+            <p>Портативную папку можно перенести в другое место вместе с данными — ярлык обновится сам.</p>
+            <div class="code-block">
+              <button class="copy-btn" type="button" data-copy>Копировать</button>
+              <pre><code>bash ~/IjevanResort/stop.sh
+mv ~/IjevanResort ~/Documents/IjevanResort
+bash ~/Documents/IjevanResort/start.sh
+bash ~/Documents/IjevanResort/status.sh</code></pre>
+            </div>
+            <p class="cmd-note">Резервная копия: <code>cp ~/IjevanResort/data/aurora.db ~/aurora-backup-$(date +%F).db</code></p>
+          </article>
+        </div>
+
+        <div class="after-grid reveal">
+          <div><span>01</span><p>Откройте админку и смените демо-пароли в разделе «Сотрудники».</p></div>
+          <div><span>02</span><p>В «Настройках» укажите бренд, домен, контакты и Telegram-бота.</p></div>
+          <div><span>03</span><p>Добавьте ключи платёжных систем, товары на склад и техкарты блюд.</p></div>
+          <div><span>04</span><p>Откройте порты 8080/8081 в firewall для доступа с телефонов.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="sec-head reveal">
+          <span class="kicker">07 — Вопросы</span>
+          <h2>Коротко <em>о главном</em></h2>
+        </div>
+        <div class="faq-list reveal">
+          <details open>
+            <summary>Нужен ли интернет для работы системы?</summary>
+            <p>Нет. Сервер, база данных и сайт работают локально на вашем Ubuntu в сети отеля. Интернет нужен только для онлайн-оплаты, Telegram-уведомлений и внешних платёжных шлюзов.</p>
+          </details>
+          <details>
+            <summary>Где хранятся данные и как сделать резервную копию?</summary>
+            <p>В портативной версии — в папке <code>~/IjevanResort/data/aurora.db</code>, в .deb — в <code>/var/lib/ijevan-resort/aurora.db</code>. Достаточно скопировать этот файл — это и есть полная резервная копия. Загруженные фото лежат в <code>app/static/img/uploads</code>.</p>
+          </details>
+          <details>
+            <summary>Можно ли перенести систему на другой компьютер или диск?</summary>
+            <p>Да. Остановите сервер, перенесите папку <code>~/IjevanResort</code> целиком (вместе с <code>data/</code>) и запустите <code>start.sh</code> из нового места. Данные, настройки, брони и фото сохранятся.</p>
+          </details>
+          <details>
+            <summary>Какие платёжные системы поддерживаются?</summary>
+            <p>POS-терминалы через HTTP-мост, Stripe Checkout, а также армянские провайдеры Idram, Telcell, ArCa, Ameriabank vPOS, FastShift и ACBA. Оплата засчитывается только после проверенного подтверждения от провайдера.</p>
+          </details>
+          <details>
+            <summary>Подходит ли система для ресторана без отеля?</summary>
+            <p>Да. В меню слева есть отдельные рабочие пространства «Отель» и «Ресторан». Можно использовать только POS, KDS, столы, QR-меню, склад, техкарты и отчёты ресторана.</p>
+          </details>
+          <details>
+            <summary>Это демо или готовая система?</summary>
+            <p>Это полноценная система с открытым кодом для установки на ваш сервер: демо-данные нужны только для первого знакомства. Для продакшена смените пароли, укажите свой домен/бренд и реальные ключи эквайринга.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap cta-inner reveal">
+        <div>
+          <span class="kicker">Готовы попробовать?</span>
+          <h2>Поставьте систему <em>уже сегодня</em></h2>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="downloads/ijevan-resort-1.0.2-ubuntu.tar.gz" download>Скачать Ubuntu-версию</a>
+          <a class="btn btn-ghost btn-lg" href="downloads/IjevanWaiter.apk" download>Скачать Android APK</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><span class="brand-mark">IR</span><span class="brand-text"><b>Ijevan Resort</b><small>Hospitality OS</small></span></a>
+        <p>Единая система для отеля, коттеджей и ресторана. Версия 1.0.2.</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <a href="#features">Возможности</a><a href="#screens">Интерфейсы</a><a href="#android">Android</a><a href="#download">Скачать</a>
+      </div>
+      <div>
+        <h4>Документация</h4>
+        <a href="README.md">README проекта</a><a href="#install">Команды установки</a><a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Репозиторий</h4>
+        <a href="https://github.com/chesbenn/hospitality" rel="noopener">GitHub · chesbenn/hospitality</a>
+        <p class="muted">Демо-пароли и описание установки — в README. Для продакшена смените пароли и добавьте свои ключи.</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 Ijevan Resort · Hospitality OS</span>
+      <span>Сделано с заботой об отеле и ресторане</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" id="lightboxClose" aria-label="Закрыть">×</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
