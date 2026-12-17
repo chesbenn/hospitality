@@ -4,7 +4,7 @@
 
 > **Сайт программы:** https://chesbenn.github.io/hospitality/ *(если GitHub Pages ещё не включён — включите в Settings → Pages: Branch `main`, folder `/ (root)`)*
 
-Версия: **1.0.2** · Платформа: Ubuntu 22.04/24.04 (Python 3.8+, без pip-зависимостей) + Android 7.0+
+Версия: **1.0.3** · Платформа: Ubuntu 22.04/24.04 (Python 3.8+, без pip-зависимостей) + Android 7.0+
 
 ![Публичный сайт Ijevan Resort](images/site-public.webp)
 ![Дашборд руководителя](images/admin-dashboard.webp)
@@ -13,19 +13,19 @@
 
 | Что | Файл | Размер | Требования |
 |---|---|---|---|
-| 🐧 **Ubuntu · портативно** (рекомендуется) | [`downloads/ijevan-resort-1.0.2-ubuntu.tar.gz`](downloads/ijevan-resort-1.0.2-ubuntu.tar.gz) | 6.8 МБ | Python 3.8+, без sudo |
-| 📦 **Ubuntu · .deb** (systemd) | [`downloads/ijevan-resort_1.0.2_all.deb`](downloads/ijevan-resort_1.0.2_all.deb) | 6.8 МБ | sudo |
+| 🐧 **Ubuntu · портативно** (рекомендуется) | [`downloads/ijevan-resort-1.0.3-ubuntu.tar.gz`](downloads/ijevan-resort-1.0.3-ubuntu.tar.gz) | 7.2 МБ | Python 3.8+, без sudo |
+| 📦 **Ubuntu · .deb** (systemd) | [`downloads/ijevan-resort_1.0.3_all.deb`](downloads/ijevan-resort_1.0.3_all.deb) | 7.2 МБ | sudo |
 | 📱 **Android · официант/касса** | [`downloads/IjevanWaiter.apk`](downloads/IjevanWaiter.apk) | 49 КБ | Android 7.0+ |
 
 Прямые ссылки для скачивания через `curl`:
 ```bash
 # Ubuntu портативно
-curl -L -o ~/Downloads/ijevan-resort-1.0.2-ubuntu.tar.gz \
-  https://github.com/chesbenn/hospitality/raw/main/downloads/ijevan-resort-1.0.2-ubuntu.tar.gz
+curl -L -o ~/Downloads/ijevan-resort-1.0.3-ubuntu.tar.gz \
+  https://github.com/chesbenn/hospitality/raw/main/downloads/ijevan-resort-1.0.3-ubuntu.tar.gz
 
 # Ubuntu .deb
-curl -L -o ~/Downloads/ijevan-resort_1.0.2_all.deb \
-  https://github.com/chesbenn/hospitality/raw/main/downloads/ijevan-resort_1.0.2_all.deb
+curl -L -o ~/Downloads/ijevan-resort_1.0.3_all.deb \
+  https://github.com/chesbenn/hospitality/raw/main/downloads/ijevan-resort_1.0.3_all.deb
 
 # Android APK
 curl -L -o ~/Downloads/IjevanWaiter.apk \
@@ -34,8 +34,8 @@ curl -L -o ~/Downloads/IjevanWaiter.apk \
 
 Контрольные суммы SHA-256:
 ```text
-7aafdf0b0e20dbbf8a14a91f3ac30d19c19974961f7c9beaf1776c250a2e4d64  ijevan-resort-1.0.2-ubuntu.tar.gz
-16ba19356ce68b3d8695a583d58ca1db7671a33ea9fecf16e303f12d08ed8714  ijevan-resort_1.0.2_all.deb
+377405b1f4285145e6041725a423f7acc98d3545f81ecac5008aa17293b1f83b  ijevan-resort-1.0.3-ubuntu.tar.gz
+97f0fda121b712f18e8ea5fe3ca22ef21135558bc0652e76eae6e1feff76c265  ijevan-resort_1.0.3_all.deb
 3247f8d258573321b065069027896bb961307b1eb96534a92f7c00c8ad7a7809  IjevanWaiter.apk
 ```
 
@@ -50,6 +50,9 @@ curl -L -o ~/Downloads/IjevanWaiter.apk \
 - **Платежи:** POS-терминалы, Stripe Checkout, армянские провайдеры Idram, Telcell, ArCa, Ameriabank vPOS, FastShift, ACBA. Оплата засчитывается только после подтверждённого вебхука.
 - **Роли:** администратор, менеджер, кассир, официант. Вход официанта/кассира автоматически открывает смену, выход — закрывает.
 - **White-label:** название, подзаголовок, логотип и публичный домен меняются в настройках.
+- **Автобекап и два места хранения:** автоматические резервные копии по расписанию (ZIP: база + фото + manifest) с ротацией. Вторая копия сохраняется в выбранную папку на ПК или на флешку — два независимых бекапа для безопасности; при отключённой флешке основная копия создаётся с предупреждением.
+- **Восстановление после переустановки:** установщик спрашивает «Есть ли резервная копия?» и сразу возвращает все данные из ZIP; восстановление доступно также из админки (из файла или из списка копий) и командой `restore.sh`.
+- **PDF-экспорт:** отчёты (выручка, прибыль, дни, оплаты, категории, топ блюд) и складские списки (остатки, статусы, стоимость, движения) в PDF с кириллицей и в выбранной валюте.
 - **Mobile-first:** админка без горизонтальной прокрутки, отдельное меню и графики на телефоне.
 
 ![Касса и POS](images/admin-pos.webp)
@@ -62,7 +65,7 @@ curl -L -o ~/Downloads/IjevanWaiter.apk \
 
 ```bash
 mkdir -p ~/IjevanResort
-tar xzf ~/Downloads/ijevan-resort-1.0.2-ubuntu.tar.gz -C ~/IjevanResort
+tar xzf ~/Downloads/ijevan-resort-1.0.3-ubuntu.tar.gz -C ~/IjevanResort
 bash ~/IjevanResort/install.sh
 bash ~/IjevanResort/start.sh
 ```
@@ -81,6 +84,19 @@ bash ~/IjevanResort/uninstall.sh      # убрать ярлыки (данные 
 bash ~/IjevanResort/uninstall.sh --purge  # удалить полностью с данными
 ```
 
+Переустановка с восстановлением данных из резервной копии:
+```bash
+bash install.sh --restore /путь/к/backup-2026-….zip
+# или восстановить позже:
+bash ~/IjevanResort/restore.sh /путь/к/backup-2026-….zip
+```
+Установщик в терминале также сам спрашивает: «Есть ли резервная копия?» — можно сразу указать путь к ZIP.
+
+Автобекап и PDF:
+- **Настройки → Резервное копирование:** автобекап (по умолчанию каждые 24 ч, хранить 14 копий), кнопка «Создать копию сейчас», список копий со скачиванием/восстановлением/удалением.
+- **Дополнительное место хранения (ПК / флешка):** укажите `~/IjevanBackups` или `/media/<user>/<ФЛЕШКА>/IjevanBackups` (кнопка «🔎 Найти флешку / папку» найдёт подключённые диски). Каждая копия сохраняется в `data/backups` и в доп. папку — два бекапа для безопасности.
+- **Отчёты и смена → «📄 Скачать PDF»** — PDF-отчёт за период; **Склад → «📄 PDF»** — остатки и движения выбранного склада.
+
 Перенос в другое место:
 ```bash
 bash ~/IjevanResort/stop.sh
@@ -91,7 +107,7 @@ bash ~/Documents/IjevanResort/start.sh
 
 ### Вариант 2 — системный .deb (systemd, автозапуск)
 ```bash
-sudo apt install ~/Downloads/ijevan-resort_1.0.2_all.deb
+sudo apt install ~/Downloads/ijevan-resort_1.0.3_all.deb
 sudo systemctl status ijevan-resort
 ```
 - Данные: `/var/lib/ijevan-resort/aurora.db`
@@ -177,7 +193,7 @@ sudo cp /var/lib/ijevan-resort/aurora.db ~/aurora-backup-$(date +%F).db
 ```text
 index.html, styles.css, app.js   — сайт программы (GitHub Pages)
 images/                          — фото отеля, ресторана, скриншоты и Android-приложения
-downloads/                       — установочные файлы 1.0.2 и APK
+downloads/                       — установочные файлы 1.0.3 и APK
 README.md                        — описание, команды, инструкция
 ```
 

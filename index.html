@@ -141,7 +141,7 @@
           <article class="bento-card reveal" style="--d:.18s">
             <div class="bc-top"><span class="bc-num">E</span><span class="tag">Финансы</span></div>
             <h3>Отчёты, смена и прибыль</h3>
-            <p>Выручка по дням, способам оплаты, категориям и номерам. Себестоимость списаний и прибыль с рентабельностью. Z-отчёт, табель сотрудников и журнал действий.</p>
+            <p>Выручка по дням, способам оплаты, категориям и номерам. Себестоимость списаний и прибыль с рентабельностью. Z-отчёт, табель сотрудников и журнал действий. <b>Экспорт отчётов и склада в PDF</b> с кириллицей и в выбранной валюте.</p>
           </article>
 
           <article class="bento-card reveal" style="--d:.22s">
@@ -267,7 +267,7 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <span class="kicker">05 — Скачать</span>
-          <h2>Готовые версии <em>1.0.2</em></h2>
+          <h2>Готовые версии <em>1.0.3</em></h2>
           <p>Выберите свой формат. Все файлы лежат в этом репозитории и скачиваются напрямую.</p>
         </div>
         <div class="dl-grid">
@@ -276,15 +276,15 @@
             <div class="dl-ico">🐧</div>
             <h3>Ubuntu · портативно</h3>
             <p>Архив с сервером, сайтом и скриптами запуска. Без sudo, данные лежат внутри папки — программу можно переносить целиком.</p>
-            <div class="dl-meta"><span>.tar.gz</span><span>6.8 МБ</span><span>Python 3.8+</span></div>
-            <a class="btn btn-primary" href="downloads/ijevan-resort-1.0.2-ubuntu.tar.gz" download>Скачать архив</a>
+            <div class="dl-meta"><span>.tar.gz</span><span>7.2 МБ</span><span>Python 3.8+</span></div>
+            <a class="btn btn-primary" href="downloads/ijevan-resort-1.0.3-ubuntu.tar.gz" download>Скачать архив</a>
           </article>
           <article class="dl-card reveal" style="--d:.06s">
             <div class="dl-ico">📦</div>
             <h3>Ubuntu · .deb пакет</h3>
             <p>Системная установка через <code>apt</code>, служба systemd и автозапуск при включении компьютера.</p>
-            <div class="dl-meta"><span>.deb</span><span>6.8 МБ</span><span>sudo</span></div>
-            <a class="btn btn-dark" href="downloads/ijevan-resort_1.0.2_all.deb" download>Скачать .deb</a>
+            <div class="dl-meta"><span>.deb</span><span>7.2 МБ</span><span>sudo</span></div>
+            <a class="btn btn-dark" href="downloads/ijevan-resort_1.0.3_all.deb" download>Скачать .deb</a>
           </article>
           <article class="dl-card reveal" style="--d:.12s">
             <div class="dl-ico">📱</div>
@@ -314,7 +314,7 @@
             <div class="code-block">
               <button class="copy-btn" type="button" data-copy>Копировать</button>
               <pre><code>mkdir -p ~/IjevanResort
-tar xzf ~/Downloads/ijevan-resort-1.0.2-ubuntu.tar.gz -C ~/IjevanResort
+tar xzf ~/Downloads/ijevan-resort-1.0.3-ubuntu.tar.gz -C ~/IjevanResort
 bash ~/IjevanResort/install.sh
 bash ~/IjevanResort/start.sh</code></pre>
             </div>
@@ -326,7 +326,7 @@ bash ~/IjevanResort/start.sh</code></pre>
             <p>Служба <code>ijevan-resort</code> запустится автоматически и будет стартовать при загрузке.</p>
             <div class="code-block">
               <button class="copy-btn" type="button" data-copy>Копировать</button>
-              <pre><code>sudo apt install ~/Downloads/ijevan-resort_1.0.2_all.deb
+              <pre><code>sudo apt install ~/Downloads/ijevan-resort_1.0.3_all.deb
 sudo systemctl status ijevan-resort</code></pre>
             </div>
             <p class="cmd-note">Данные: <code>/var/lib/ijevan-resort/</code> · Код: <code>/opt/ijevan-resort/</code></p>
@@ -394,6 +394,10 @@ bash ~/Documents/IjevanResort/status.sh</code></pre>
             <p>POS-терминалы через HTTP-мост, Stripe Checkout, а также армянские провайдеры Idram, Telcell, ArCa, Ameriabank vPOS, FastShift и ACBA. Оплата засчитывается только после проверенного подтверждения от провайдера.</p>
           </details>
           <details>
+            <summary>Есть ли автоматический бэкап и восстановление?</summary>
+            <p>Да. В настройках включается автобекап по расписанию (по умолчанию каждые 24 часа, хранить 14 копий). Каждая копия — ZIP с базой, фото и manifest — сохраняется в <code>data/backups</code> и дополнительно в выбранную папку на ПК или флешку (два независимых места для безопасности). После переустановки установщик спросит, есть ли резервная копия, и восстановит все данные; также можно восстановить копию из админки или командой <code>restore.sh</code>.</p>
+          </details>
+          <details>
             <summary>Подходит ли система для ресторана без отеля?</summary>
             <p>Да. В меню слева есть отдельные рабочие пространства «Отель» и «Ресторан». Можно использовать только POS, KDS, столы, QR-меню, склад, техкарты и отчёты ресторана.</p>
           </details>
@@ -412,7 +416,7 @@ bash ~/Documents/IjevanResort/status.sh</code></pre>
           <h2>Поставьте систему <em>уже сегодня</em></h2>
         </div>
         <div class="cta-actions">
-          <a class="btn btn-primary btn-lg" href="downloads/ijevan-resort-1.0.2-ubuntu.tar.gz" download>Скачать Ubuntu-версию</a>
+          <a class="btn btn-primary btn-lg" href="downloads/ijevan-resort-1.0.3-ubuntu.tar.gz" download>Скачать Ubuntu-версию</a>
           <a class="btn btn-ghost btn-lg" href="downloads/IjevanWaiter.apk" download>Скачать Android APK</a>
         </div>
       </div>
@@ -423,7 +427,7 @@ bash ~/Documents/IjevanResort/status.sh</code></pre>
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a class="brand" href="#top"><span class="brand-mark">IR</span><span class="brand-text"><b>Ijevan Resort</b><small>Hospitality OS</small></span></a>
-        <p>Единая система для отеля, коттеджей и ресторана. Версия 1.0.2.</p>
+        <p>Единая система для отеля, коттеджей и ресторана. Версия 1.0.3.</p>
       </div>
       <div>
         <h4>Разделы</h4>
